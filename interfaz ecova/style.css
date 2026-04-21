@@ -1,0 +1,433 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* NAV: logo + links juntos a la izquierda */
+nav {
+  background-color: #03c004;
+  padding: 0 30px;
+}
+
+.nav-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 55px;
+  gap: 15px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo span {
+  color: #a8f5a8;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 4px 8px;
+}
+
+.nav-links a:hover {
+  color: #a8f5a8;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-donate {
+  background-color: #03c004;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn-donate:hover {
+  background-color: #03c004;
+}
+
+.nav-login {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+}
+
+/* HERO: texto centrado */
+.hero {
+  background-image: url('https://cdn.pixabay.com/photo/2022/09/14/04/53/deer-7453413_1280.jpg');
+  background-size: cover;
+  background-position: bottom;
+  min-height: 480px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 480px;
+  padding: 0 60px;
+  background-color: rgba(0,0,0,0.35);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 40px 0;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+}
+
+.hero-text h1 {
+  color: white;
+  font-size: 2.8rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero-desc {
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.btn-outline {
+  border: 2px solid #03c004;
+  background-color: #03c004;
+  color: white;
+  padding: 10px 22px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-radius: 3px;
+}
+
+.btn-solid {
+  background-color: white;
+  border: 2px solid white;
+  color: black;
+  padding: 10px 22px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-radius: 3px;
+}
+
+.hero-image {
+  display: none;
+}
+
+/* ICONOS: centrados — card activo en el medio */
+.icons-section {
+  padding: 0 40px;
+  background-color: #f9f9f9;
+}
+
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  justify-items: center;
+  padding: 20px, 40px;
+  border-radius: 8px;
+}
+
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+  background-color: white;
+  gap: 8px;
+  width: 100%;
+}
+
+.icon-card.active {
+  background-color: #03c004;
+  color: white;
+}
+
+.icon-card.active p {
+  color: rgba(255,255,255,0.85);
+}
+
+.icon {
+  font-size: 2rem;
+}
+
+.icon-card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.icon-card p {
+  font-size: 0.78rem;
+  color: #888;
+}
+
+/* DONACIÓN: formulario izquierda, info derecha */
+.donation-section {
+  background-image: url('https://donacion.wwf.org.co/sites/default/files/2025-11/capibaras.png');
+  background-size: contain;
+  background-position: center;
+  background-color: rgba(0,0,0,0.75);
+  padding: 50px 60px;
+  position: relative;
+}
+
+.donation-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.donation-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.urgent {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+}
+
+.donation-info h2 {
+  color: white;
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.donation-desc {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.progress-bar {
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  height: 8px;
+  width: 100%;
+}
+
+.progress-fill {
+  background-color: #03c004;
+  height: 100%;
+  width: 73%;
+  border-radius: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat strong {
+  color: white;
+  font-size: 1.2rem;
+}
+
+.stat span {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.8rem;
+}
+
+.donation-form {
+  background-color: rgba(255,255,255,0.15);
+  padding: 24px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-title {
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.amounts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.amount-btn {
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.amount-btn:hover {
+  background-color: #03c004;
+  color: white;
+}
+
+.btn-continue {
+  background-color: #03c004;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border-radius: 3px;
+  letter-spacing: 1px;
+}
+
+/* PROYECTOS: header centrado, filtros debajo del título */
+.projects-section {
+  padding: 50px 60px;
+  background-color: white;
+}
+
+.projects-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+.projects-sub {
+  color: #03c004;
+  font-size: 0.9rem;
+}
+
+.projects-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.projects-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.filter-btn {
+  border: 1px solid #ccc;
+  background: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: #03c004;
+  color: white;
+  border-color: #03c004;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 0 40px;
+}
+
+.project-card {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.project-img {
+  height: 240px;
+  background-size: cover;
+  background-position: center;
+}
+
+.forest {
+  background-image: url('https://www.metroparks.net/wp-content/uploads/2017/06/1080p_HBK_autumn-morning_GI.jpg');
+}
+
+.recycling {
+  background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoRZf6qJqWDh1ADwCfHA83TUsrA7FmOYjtww&s');
+}
+
+.solar {
+  background-image: url('https://regenpower.com/wp-content/uploads/2021/07/wind-solar-1024x683.jpg');
+}
+
+.wildlife {
+  background-image: url('https://www.tourmyindia.com/blog//wp-content/uploads/2025/09/Wildlife-Conservation-Reasons-to-Save-Wildlife.jpg');
+}
+
+.project-card p {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.55);
+  color: white;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
